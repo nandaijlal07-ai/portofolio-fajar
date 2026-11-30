@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Fajar — DKV Portfolio</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #424754;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary-fixed-dim": "#adc6ff",
+            "on-primary-fixed": "#001a42",
+            "primary-fixed": "#d8e2ff",
+            "on-secondary": "#003824",
+            "on-primary-fixed-variant": "#004395",
+            "on-secondary-container": "#00311f",
+            "on-background": "#e4e1e6",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#005236",
+            "on-surface": "#e4e1e6",
+            "surface-bright": "#39393c",
+            "surface-container-high": "#2a2a2d",
+            "on-primary": "#002e6a",
+            "surface-container-low": "#1b1b1e",
+            "on-error": "#690005",
+            "inverse-surface": "#e4e1e6",
+            "on-primary-container": "#00285d",
+            "on-tertiary": "#303035",
+            "tertiary-fixed-dim": "#c8c5cc",
+            "on-secondary-fixed": "#002113",
+            "primary": "#adc6ff",
+            "on-error-container": "#ffdad6",
+            "inverse-on-surface": "#303033",
+            "background": "#131316",
+            "tertiary": "#c8c5cc",
+            "tertiary-container": "#919096",
+            "surface-container-highest": "#353438",
+            "surface-container": "#1f1f22",
+            "surface": "#131316",
+            "on-tertiary-fixed-variant": "#47464c",
+            "secondary-fixed-dim": "#4edea3",
+            "secondary": "#4edea3",
+            "surface-variant": "#353438",
+            "secondary-container": "#00a572",
+            "surface-container-lowest": "#0e0e11",
+            "on-surface-variant": "#c2c6d6",
+            "primary-container": "#4d8eff",
+            "on-tertiary-fixed": "#1b1b20",
+            "secondary-fixed": "#6ffbbe",
+            "outline-variant": "#424754",
+            "on-tertiary-container": "#29292e",
+            "inverse-primary": "#005ac2",
+            "error": "#ffb4ab",
+            "outline": "#8c909f",
+            "tertiary-fixed": "#e4e1e8",
+            "surface-tint": "#adc6ff",
+            "surface-dim": "#131316"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-sm": "0.75rem",
+            "space-xs": "0.375rem",
+            "space-lg": "1.75rem",
+            "gutter-desktop": "1.5rem",
+            "space-md": "1.25rem",
+            "gutter": "1.25rem",
+            "margin": "1.25rem",
+            "margin-tablet": "2rem",
+            "margin-desktop": "3rem",
+            "space-xl": "2.5rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-xl": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-xl-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "label-md": ["Plus Jakarta Sans", "sans-serif"],
+            "label-lg": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          fontSize: {
+            "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "headline-xl": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "700" }],
+            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-xl-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }],
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-surface-container-highest/60">
+    <div class="h-16 max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between">
+      <div class="flex items-center gap-space-sm">
+        <a class="flex items-center gap-2 group" href="#about">
+          <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight group-hover:text-primary transition-colors">FJ</span>
+          <span class="text-outline-variant font-headline-sm text-headline-sm">/</span>
+          <span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant group-hover:text-on-surface transition-colors">FAJAR</span>
+        </a>
+        <span class="hidden sm:inline-block px-2 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">DKV</span>
+      </div>
+
+      <nav id="top-nav" class="hidden md:flex items-center gap-1 p-1 bg-surface-container-low rounded-xl border border-surface-container-highest/40">
+        <a class="nav-link px-3 py-1.5 rounded-lg transition-all bg-surface-container text-on-surface font-label-md" data-target="about" href="#about">About</a>
+        <a class="nav-link px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:bg-surface-container-high transition-all" data-target="education" href="#education">Education</a>
+        <a class="nav-link px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:bg-surface-container-high transition-all" data-target="works" href="#works">Works</a>
+        <a class="nav-link px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:bg-surface-container-high transition-all" data-target="contact" href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <a class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 hover:bg-secondary/20 transition-all cursor-pointer" href="#contact">
+          <span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4edea3]"></span>
+          <span class="font-label-md text-label-md text-secondary">Available for hire</span>
+        </a>
+        <img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnxx7iMsczF0exdryO12Sn93UPUARMoHwWfnqGmpTjVimjHGRKZFo99AaZFL0o7IGmwESjl-bUFqutudJcSZl56K2E4M_5PviW4FWbtN4LVAqDDW_ssGCWR56NkyVv8nylOUrmEcse4hamM0xwMXbVBJEVdHXu6uSCzcUGXxg760qArW4-xlPrjc33Eg9SMMnLEvJvfjhn08XCJH6-OXq0_rLO9Brqq2U6Nx6OmZI">
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="w-full pt-16 bg-surface-container-lowest max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+    <div class="flex flex-col w-full pb-space-xl">
+
+      <!-- Dynamic Top Ambient Aura -->
+      <div class="relative w-full">
+        <div class="absolute -top-12 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+        <div class="absolute top-1/3 right-10 w-80 h-80 bg-secondary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+      </div>
+
+      <!-- Main Bento Grid Container -->
+      <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 pt-4">
+
+        <!-- ==========================================
+             1. TOP HERO BENTO SECTION
+             ========================================== -->
+        <section id="about" class="scroll-mt-24 md:col-span-7 lg:col-span-8 bg-surface-container rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden group shadow-sm transition-all duration-300 hover:shadow-md hover:bg-surface-container-high/70">
+          <!-- Ambient corner glow -->
+          <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/15 transition-all"></div>
+
+          <!-- Top Row: Status badge & Discipline Index -->
+          <div class="flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-secondary/10">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary shadow-[0_0_8px_#4edea3]"></span>
+              </span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Available for Projects</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-outline-variant font-mono tracking-widest hidden sm:inline-block">STUDIO // 2026</span>
+          </div>
+
+          <!-- Core Bio Statement -->
+          <div class="my-8 lg:my-10 space-y-4">
+            <div class="space-y-1">
+              <span class="font-label-lg text-label-lg uppercase tracking-widest text-outline">Portfolio Identity</span>
+              <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-[1.05]">
+                Hi, I'm <span class="text-primary-fixed-dim">Fajar</span>
+              </h1>
+            </div>
+            <p class="font-headline-sm text-headline-sm text-primary flex flex-wrap items-center gap-2">
+              <span>Visual Communication Design Student</span>
+              <span class="text-outline-variant">—</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-surface-container-highest text-on-surface text-label-md font-label-md">XII DKV 1</span>
+            </p>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed pt-2">
+              Passionate visual storyteller focused on graphic design, visual composition, and digital branding. Exploring the intersection of Swiss typography, procedural form, and modern digital aesthetics.
+            </p>
+          </div>
+
+          <!-- Quick Context Metrics / Micro Pills -->
+          <div class="pt-6 flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+              <span class="font-label-md text-label-md text-on-surface-variant">Surabaya, ID</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-secondary">grid_view</span>
+              <span class="font-label-md text-label-md text-on-surface-variant">Visual Systems &amp; Nirmana</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-primary-fixed-dim">school</span>
+              <span class="font-label-md text-label-md text-on-surface-variant">SMKN 10 Surabaya</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Profile Photo Bento Card -->
+        <div class="md:col-span-5 lg:col-span-4 bg-surface-container rounded-3xl p-3 relative overflow-hidden group shadow-sm flex flex-col justify-end min-h-[380px] lg:min-h-[440px]">
+          <div class="absolute inset-0 w-full h-full overflow-hidden rounded-[20px]">
+            <!-- GANTI LINK FOTO PROFIL FAJAR DI BAWAH INI -->
+            <img alt="Fajar - Visual Communication Design Student" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYobgnQDOVBw_g7zQW2fzIOrSEofLMYGwf4jY504glQAIudkGLsRP5rC1BF8M9cpwWcc6EVOnCNTrOsuWvs-saoMR0DvMr343Ckmdg5Zodbak3EFMuDldsTzS6haLx_4d6ef9oQiOr0f7dY8kvDUnMRkj0jUcWHy8SriXK1N8HEGeSnxh8odr4jlOgoggU4G_8B6aJcRj3GVLmw7UO0SLdbtvPww6VI8RL8Xx27cVEEsojYNynmRQv">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+          </div>
+
+          <!-- Floating Bottom Badge -->
+          <div class="relative z-10 m-3 p-3.5 rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">
+                F
+              </div>
+              <div>
+                <h3 class="font-label-lg text-label-lg text-on-surface leading-tight">Fajar</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">DKV Creator &amp; Visualist</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">verified</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             2. MIDDLE INFO BENTO ROW (2-Column Grid Split)
+             ========================================== -->
+        <section id="education" class="scroll-mt-24 md:col-span-6 bg-surface-container rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative shadow-sm group hover:bg-surface-container-high/70 transition-all duration-300">
+          <div>
+            <!-- Section Header -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[20px]">school</span>
+                </div>
+                <div>
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Academic Journey</span>
+                  <h2 class="font-headline-md text-headline-md text-on-surface">Education</h2>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant">2021 — Present</span>
+            </div>
+
+            <!-- Academic Milestones List -->
+            <div class="space-y-6 pt-2">
+              <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-secondary before:shadow-[0_0_8px_#4edea3]">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-label-lg text-label-lg text-on-surface">SMKN 10 Surabaya</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">Active Enrolled</span>
+                </div>
+                <p class="font-body-md text-body-md text-primary font-medium mt-0.5">Desain Komunikasi Visual (XII DKV 1)</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Focusing on Nirmana dwimatra/trimatra, visual branding identity, typography systems, and 3D rendering methodologies.</p>
+              </div>
+
+              <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-outline-variant">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-label-lg text-label-lg text-on-surface">SMPN Surabaya</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Graduated</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Junior High Education</p>
+                <p class="font-body-sm text-body-sm text-outline mt-1">Foundational visual interest in traditional drawing, poster competitions, and digital sketching.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Semester Progress Indicator -->
+          <div class="mt-8 pt-6 bg-surface-container-low/60 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 sm:p-8 rounded-b-3xl">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Final Year Progress (Semester 6)</span>
+              <span class="font-label-sm text-label-sm text-primary font-mono">85% Complete</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+              <div class="h-full bg-primary rounded-full w-[85%] transition-all duration-1000 ease-out"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Info Card: Disciplines & Toolkit -->
+        <div class="md:col-span-6 bg-surface-container rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative shadow-sm group hover:bg-surface-container-high/70 transition-all duration-300">
+          <div>
+            <!-- Section Header -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary-fixed-dim">
+                  <span class="material-symbols-outlined text-[20px]">category</span>
+                </div>
+                <div>
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Capabilities</span>
+                  <h2 class="font-headline-md text-headline-md text-on-surface">Disciplines &amp; Toolkit</h2>
+                </div>
+              </div>
+              <span class="font-label-sm text-label-sm text-outline-variant font-mono">DKV CORE</span>
+            </div>
+
+            <!-- Discipline Tag Cloud -->
+            <div class="mb-6">
+              <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-3">Core Disciplines</span>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:text-primary transition-colors">Graphic Design</span>
+                <span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:text-primary transition-colors">Nirmana Dwimatra</span>
+                <span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:text-primary transition-colors">3D Modeling</span>
+                <span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:text-primary transition-colors">Branding &amp; Layout</span>
+                <span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:text-primary transition-colors">Visual Identity</span>
+                <span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:text-primary transition-colors">Swiss Typography</span>
+              </div>
+            </div>
+
+            <!-- Software Tool Badges -->
+            <div>
+              <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-3">Software &amp; Digital Instruments</span>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-lowest group/tool hover:bg-surface-container-high transition-colors">
+                  <span class="w-8 h-8 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center font-bold text-[13px]">Fg</span>
+                  <div class="min-w-0">
+                    <p class="font-label-md text-label-md text-on-surface truncate">Figma</p>
+                    <p class="font-body-sm text-body-sm text-outline truncate">UI &amp; Layout</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-lowest group/tool hover:bg-surface-container-high transition-colors">
+                  <span class="w-8 h-8 rounded-xl bg-secondary/20 text-secondary flex items-center justify-center font-bold text-[13px]">Cd</span>
+                  <div class="min-w-0">
+                    <p class="font-label-md text-label-md text-on-surface truncate">CorelDRAW</p>
+                    <p class="font-body-sm text-body-sm text-outline truncate">Vector Systems</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-lowest group/tool hover:bg-surface-container-high transition-colors">
+                  <span class="w-8 h-8 rounded-xl bg-primary-container/30 text-primary-fixed flex items-center justify-center font-bold text-[13px]">Ps</span>
+                  <div class="min-w-0">
+                    <p class="font-label-md text-label-md text-on-surface truncate">Photoshop</p>
+                    <p class="font-body-sm text-body-sm text-outline truncate">Retouch &amp; Art</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-lowest group/tool hover:bg-surface-container-high transition-colors">
+                  <span class="w-8 h-8 rounded-xl bg-error-container/40 text-error flex items-center justify-center font-bold text-[13px]">Ai</span>
+                  <div class="min-w-0">
+                    <p class="font-label-md text-label-md text-on-surface truncate">Illustrator</p>
+                    <p class="font-body-sm text-body-sm text-outline truncate">Brand Design</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-lowest group/tool hover:bg-surface-container-high transition-colors">
+                  <span class="w-8 h-8 rounded-xl bg-surface-container-highest text-tertiary-fixed flex items-center justify-center font-bold text-[13px]">Bl</span>
+                  <div class="min-w-0">
+                    <p class="font-label-md text-label-md text-on-surface truncate">Blender</p>
+                    <p class="font-body-sm text-body-sm text-outline truncate">3D &amp; CMF</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-lowest group/tool hover:bg-surface-container-high transition-colors">
+                  <span class="w-8 h-8 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-[13px]">
+                    <span class="material-symbols-outlined text-[16px]">draw</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-label-md text-label-md text-on-surface truncate">Manual Art</p>
+                    <p class="font-body-sm text-body-sm text-outline truncate">Drafting Pen</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 flex items-center justify-between text-outline">
+            <span class="font-body-sm text-body-sm">Precision-driven visual workflow</span>
+            <span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             3. SELECTED WORKS BENTO GALLERY (3-Column Split)
+             ========================================== -->
+        <section id="works" class="scroll-mt-24 col-span-1 md:col-span-12 mt-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Curated Portfolio</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Selected Works</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">Curated studies across 3D exploration, optical nirmana, and graphic design.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-label-md text-label-md text-outline">3 Major Visual Artifacts</span>
+            </div>
+          </div>
+
+          <!-- 3 Gallery Cards Grid (3:4 ratio) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1: 3D -->
+            <div class="group bg-surface-container rounded-3xl p-3 flex flex-col justify-between relative overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500">
+              <div class="relative w-full aspect-[3/4] overflow-hidden rounded-[20px] bg-surface-container-lowest">
+                <!-- GANTI GAMBAR KARYA 3D DI BAWAH INI -->
+                <img alt="3D Artwork" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWlF1qG5jhRMUxn5-bf4EaKudhWDgyTtJzCybA4BB4yAqwL1cBFaRnyIhu0cWQw9bv5m8TQU750xVkzjOgIIyM9ntA5hw59FQ2El3mOAuX4BOAfeG0G307ApXrDSF-XyeIKvdoSKpsbWyi6go2Lo3ZGH3UH3WeHAQ32e6cqTuGxXUzzhY7iAcWBFmIoTKZGuDu9a8fJxp8qmVYCA4OD6K4lHkJcMe_r2mdJUJwIYkkqoow5dKVaCDb">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                <div class="absolute top-4 right-4 z-10">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-primary font-label-sm text-label-sm tracking-wide uppercase">3D</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: NIRMANA -->
+            <div class="group bg-surface-container rounded-3xl p-3 flex flex-col justify-between relative overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500">
+              <div class="relative w-full aspect-[3/4] overflow-hidden rounded-[20px] bg-surface-container-lowest">
+                <!-- GANTI GAMBAR KARYA NIRMANA DI BAWAH INI -->
+                <img alt="Nirmana Artwork" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANbt3UGX9HimlNXyht1yu7jgfMP3wm2wJI6nf4UYwb1I7lz9gWXWMXQJfi18F77gp3seo-_9RoeOUfzWGY5qyf50T3ovF-PBXPKGRC2nSeZEhkupsYxspsANBHIM76Ysiw3eKQ1n_GgYH3554Qmt-kpyVNLE4It8e0ZrVyD7Sl_hNNtMAlb2cgZP0wwNdONjiyvQ1AiYzVLMGiZxT4gPmRLXFz-4hC8lG0u4BUNiUuu_qmiNGsY3EA">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                <div class="absolute top-4 right-4 z-10">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-secondary font-label-sm text-label-sm tracking-wide uppercase">Nirmana</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: DESIGN -->
+            <div class="group bg-surface-container rounded-3xl p-3 flex flex-col justify-between relative overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500">
+              <div class="relative w-full aspect-[3/4] overflow-hidden rounded-[20px] bg-surface-container-lowest">
+                <!-- GANTI GAMBAR KARYA DESIGN DI BAWAH INI -->
+                <img alt="Design Artwork" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzgjTt8ihIoEhw0tvTDrmLA8cFLtfQmLQ_aZe_iBDVN1ODLbi384tQzJzzckedwxacobAd6Bemz6YTj5j_Dv6N9vxFdhyp7v5vuQjN8yzW2MW6i5sOPDLCC3JUDwOCOoCEqS_CpY5ZiRklVd83HWtRPx4y742Z3S_wbTdha02SHkVvfzP3NZvvTRI83uZJIfo4gskdQNePQj2CeZQe-ZkY72c7cKKpuWhQ6q9Q-2wuO1Wf_s1KJ42I">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                <div class="absolute top-4 right-4 z-10">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-primary-fixed font-label-sm text-label-sm tracking-wide uppercase">Design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             4. BOTTOM CONTACT BENTO BAR
+             ========================================== -->
+        <section id="contact" class="scroll-mt-24 col-span-1 md:col-span-12 mt-4">
+          <div class="bg-surface-container rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden shadow-sm">
+            <!-- Left Side: CTA Copy -->
+            <div class="max-w-xl space-y-2">
+              <div class="inline-flex items-center gap-2 text-secondary mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-wider">Direct Inquiries</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+                Let's collaborate on your next project.
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Open for freelance design, school exhibitions, creative mentorship, and visual design internships.
+              </p>
+            </div>
+
+            <!-- Right Side: 3 Sleek Interactive Pill Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- WhatsApp Action Button -->
+              <a class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-surface-container-lowest text-on-surface hover:text-secondary hover:bg-surface-container-high active:scale-95 transition-all duration-300 group cursor-pointer" href="https://wa.me/628813586965" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-[20px] text-secondary group-hover:scale-110 transition-transform">chat</span>
+                <div class="text-left">
+                  <span class="block font-label-sm text-label-sm text-outline">Direct Chat</span>
+                  <span class="block font-label-md text-label-md text-on-surface">+62 881-3586-965</span>
+                </div>
+              </a>
+
+              <!-- Instagram Action Button -->
+              <a class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-surface-container-lowest text-on-surface hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-300 group cursor-pointer" href="https://instagram.com/fajar.design" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-[20px] text-primary group-hover:scale-110 transition-transform">photo_camera</span>
+                <div class="text-left">
+                  <span class="block font-label-sm text-label-sm text-outline">Social Archive</span>
+                  <span class="block font-label-md text-label-md text-on-surface">@fajar.design</span>
+                </div>
+              </a>
+
+              <!-- Email Action Button -->
+              <a class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-primary text-on-primary hover:bg-primary-fixed-dim active:scale-95 transition-all duration-300 group shadow-sm cursor-pointer" href="mailto:fajar.design@portfolio.id">
+                <span class="material-symbols-outlined text-[20px] text-on-primary group-hover:translate-x-0.5 transition-transform">mail</span>
+                <div class="text-left">
+                  <span class="block font-label-sm text-label-sm text-on-primary/80">Send Message</span>
+                  <span class="block font-label-md text-label-md text-on-primary">fajar.design@portfolio.id</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest/50 py-space-xl mt-space-xl">
+    <div class="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md">
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <div class="flex items-center gap-2">
+          <span class="font-headline-sm text-headline-sm text-on-surface">FAJAR</span>
+          <span class="text-outline-variant font-label-md text-label-md">—</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Visual Communication Design Artifacts</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-outline">© 2026 Fajar. Crafted with modular precision.</p>
+      </div>
+      <div class="flex items-center gap-space-lg">
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#education">Education</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#works">Selected Works</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Inquiries</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE NAVIGATION SCRIPT -->
+  <script>
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('bg-surface-container', 'text-on-surface');
+        link.classList.add('text-on-surface-variant');
+        if (link.getAttribute('data-target') === current) {
+          link.classList.add('bg-surface-container', 'text-on-surface');
+          link.classList.remove('text-on-surface-variant');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+
